@@ -50,23 +50,23 @@ final class BartAPITests: XCTestCase {
                       "destination": "Daly City",
                       "abbreviation": "DALY",
                       "estimate": [
-                        { "minutes": "12", "length": "10" },
-                        { "minutes": "8", "length": "8" }
+                        { "minutes": "12", "length": "10", "color": "GREEN" },
+                        { "minutes": "8", "length": "8", "color": "BLUE" }
                       ]
                     },
                     {
                       "destination": "Daly City",
                       "abbreviation": "DALY",
                       "estimate": [
-                        { "minutes": "Leaving", "length": "10" },
-                        { "minutes": "8", "length": "8" },
-                        { "minutes": "20", "length": "9" }
+                        { "minutes": "Leaving", "length": "10", "color": "GREEN" },
+                        { "minutes": "8", "length": "8", "color": "BLUE" },
+                        { "minutes": "20", "length": "9", "color": "GREEN" }
                       ]
                     },
                     {
                       "destination": "Richmond",
                       "abbreviation": "RICH",
-                      "estimate": { "minutes": "4", "length": "8" }
+                      "estimate": { "minutes": "4", "length": "8", "color": "RED" }
                     }
                   ]
                 }
@@ -75,12 +75,37 @@ final class BartAPITests: XCTestCase {
             """))
         XCTAssertEqual(destinations, [
             Destination(name: "Daly City", code: "DALY", trains: [
-                Train(minutes: "Leaving", length: "10"),
-                Train(minutes: "8", length: "8"),
-                Train(minutes: "12", length: "10"),
+                Train(minutes: "Leaving", length: "10", color: "GREEN"),
+                Train(minutes: "8", length: "8", color: "BLUE"),
+                Train(minutes: "12", length: "10", color: "GREEN"),
             ]),
             Destination(name: "Richmond", code: "RICH", trains: [
-                Train(minutes: "4", length: "8"),
+                Train(minutes: "4", length: "8", color: "RED"),
+            ]),
+        ])
+    }
+
+    func testParseDeparturesKeepsSameArrivalOnDifferentLines() throws {
+        let destinations = try BartAPI.parseDepartures(from: json("""
+            {
+              "root": {
+                "station": {
+                  "etd": {
+                    "destination": "Daly City",
+                    "abbreviation": "DALY",
+                    "estimate": [
+                      { "minutes": "8", "length": "8", "color": "BLUE" },
+                      { "minutes": "8", "length": "8", "color": "GREEN" }
+                    ]
+                  }
+                }
+              }
+            }
+            """))
+        XCTAssertEqual(destinations, [
+            Destination(name: "Daly City", code: "DALY", trains: [
+                Train(minutes: "8", length: "8", color: "BLUE"),
+                Train(minutes: "8", length: "8", color: "GREEN"),
             ]),
         ])
     }
