@@ -74,6 +74,20 @@ enum Palette {
         dark: UIColor(red: 139 / 255, green: 184 / 255, blue: 232 / 255, alpha: 1)
     ))
 
+    /// BART Real-Time API `color` / official line colors.
+    static func bartLine(_ name: String) -> Color {
+        switch name.uppercased() {
+        case "BLUE": Color(red: 0, green: 153 / 255, blue: 204 / 255)
+        case "GREEN": Color(red: 51 / 255, green: 153 / 255, blue: 51 / 255)
+        case "ORANGE": Color(red: 1, green: 153 / 255, blue: 51 / 255)
+        case "RED": Color(red: 1, green: 0, blue: 0)
+        case "YELLOW": Color(red: 1, green: 1, blue: 51 / 255)
+        case "WHITE", "BEIGE": Color(red: 213 / 255, green: 207 / 255, blue: 163 / 255)
+        case "PURPLE": Color(red: 140 / 255, green: 104 / 255, blue: 166 / 255)
+        default: muted
+        }
+    }
+
     private static func adaptive(light: UIColor, dark: UIColor) -> UIColor {
         UIColor { traits in
             traits.userInterfaceStyle == .dark ? dark : light

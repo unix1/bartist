@@ -71,7 +71,9 @@ enum BartAPI {
                 grouped[code] = Destination(name: etd.destination, code: code, trains: [])
             }
             grouped[code]!.trains.append(
-                contentsOf: etd.estimate.map { Train(minutes: $0.minutes, length: $0.length) }
+                contentsOf: etd.estimate.map {
+                    Train(minutes: $0.minutes, length: $0.length, color: $0.color ?? "")
+                }
             )
         }
         return order.compactMap { code in
@@ -146,6 +148,7 @@ struct Destination: Hashable, Identifiable {
 struct Train: Hashable {
     var minutes: String
     var length: String
+    var color: String = ""
 }
 
 private struct StationsCache: Codable {
@@ -220,5 +223,6 @@ private struct DeparturesResponse: Decodable {
     struct Estimate: Decodable {
         var minutes: String
         var length: String
+        var color: String?
     }
 }

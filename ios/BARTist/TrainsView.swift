@@ -159,20 +159,35 @@ private struct DestinationRow: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(destination.trains.enumerated()), id: \.offset) { _, train in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(train.length)-car")
-                                .foregroundStyle(Palette.text)
-                            Text(BartAPI.formatArrival(train.minutes))
-                                .foregroundStyle(Palette.muted)
-                        }
-                        .font(.body)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 6)
-                        .background(Palette.row, in: RoundedRectangle(cornerRadius: 8))
+                        TrainChip(train: train)
                     }
                 }
             }
         }
+    }
+}
+
+private struct TrainChip: View {
+    let train: Train
+
+    var body: some View {
+        let line = Palette.bartLine(train.color)
+        HStack(spacing: 0) {
+            if !train.color.isEmpty {
+                line.frame(width: 4)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(train.length)-car")
+                    .foregroundStyle(Palette.text)
+                Text(BartAPI.formatArrival(train.minutes))
+                    .foregroundStyle(Palette.muted)
+            }
+            .font(.body)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+        }
+        .background(Palette.row.overlay(train.color.isEmpty ? Color.clear : line.opacity(0.14)))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
