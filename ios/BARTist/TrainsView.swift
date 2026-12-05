@@ -169,11 +169,13 @@ private struct DestinationRow: View {
 
 private struct TrainChip: View {
     let train: Train
+    @AppStorage("bartist.colorTrains") private var colorTrains = true
 
     var body: some View {
+        let showColor = colorTrains && !train.color.isEmpty
         let line = Palette.bartLine(train.color)
         HStack(spacing: 0) {
-            if !train.color.isEmpty {
+            if showColor {
                 line.frame(width: 4)
             }
             VStack(alignment: .leading, spacing: 2) {
@@ -186,7 +188,7 @@ private struct TrainChip: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
         }
-        .background(Palette.row.overlay(train.color.isEmpty ? Color.clear : line.opacity(0.14)))
+        .background(Palette.row.overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }

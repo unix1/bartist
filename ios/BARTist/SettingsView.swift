@@ -8,6 +8,7 @@ private enum SettingsPage: Hashable {
 struct SettingsView: View {
     @AppStorage("bartist.appearance") private var appearance = Appearance.system
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
+    @AppStorage("bartist.colorTrains") private var colorTrains = true
     @Environment(\.isWideLandscape) private var wideLandscape
     @State private var page: SettingsPage?
     @State private var foldDivides = false
@@ -62,6 +63,8 @@ struct SettingsView: View {
                     appearanceRow
                     Toggle("Auto refresh", isOn: $autoRefresh)
                         .accessibilityIdentifier("auto-refresh-row")
+                    Toggle("Color trains", isOn: $colorTrains)
+                        .accessibilityIdentifier("color-trains-row")
                 }
 
                 Section {
