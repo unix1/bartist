@@ -3,6 +3,7 @@ import Foundation
 enum BartAPI {
     static let defaultStation = "12TH"
     static let widgetKind = "BARTistDepartures"
+    static let urlScheme = "bartist"
 
     private static let apiKey = "MW9S-E7SL-26DU-VV8V"
     private static let apiBase = URL(string: "https://api.bart.gov/api/")!
@@ -34,6 +35,20 @@ enum BartAPI {
 
     static func saveSelectedStation(_ code: String) {
         UserDefaults.standard.set(code, forKey: stationKey)
+    }
+
+    static func stationURL(code: String) -> URL {
+        var components = URLComponents()
+        components.scheme = urlScheme
+        components.host = "station"
+        components.path = "/\(code.uppercased())"
+        return components.url!
+    }
+
+    static func stationCode(from url: URL) -> String? {
+        guard url.scheme == urlScheme, url.host == "station" else { return nil }
+        let code = url.path.split(separator: "/").first.map(String.init)?.uppercased() ?? ""
+        return code.isEmpty ? nil : code
     }
 
     static func loadStations() async throws -> [Station] {

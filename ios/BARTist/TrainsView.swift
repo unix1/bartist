@@ -5,6 +5,8 @@ private let autoRefreshInterval: Duration = .seconds(30)
 
 struct TrainsView: View {
     var isSelected = true
+    var openedStation: String?
+    var openNonce = 0
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
     @Environment(\.isWideLandscape) private var wideLandscape
@@ -20,6 +22,15 @@ struct TrainsView: View {
                 }
                 .task(id: isSelected) {
                     guard isSelected else { return }
+                    if store.stations.isEmpty {
+                        await store.load()
+                    } else {
+                        await store.refreshDepartures()
+                    }
+                }
+                .task(id: openNonce) {
+                    guard openNonce > 0, let code = openedStation else { return }
+                    store.selectStation(code)
                     if store.stations.isEmpty {
                         await store.load()
                     } else {
@@ -286,5 +297,6 @@ final class TrainStore {
     func selectStation(_ code: String) {
         selectedCode = code
         BartAPI.saveSelectedStation(code)
+        pickerOpen = false
     }
 }

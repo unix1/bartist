@@ -179,11 +179,15 @@ struct DeparturesWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: family == .systemSmall ? 4 : 8) {
-            header
+            Link(destination: BartAPI.stationURL(code: entry.stationCode)) {
+                header
+            }
+            .buttonStyle(.plain)
             trainRow
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .containerBackground(Palette.background(for: scheme), for: .widget)
+        .widgetURL(BartAPI.stationURL(code: entry.stationCode))
     }
 
     private var header: some View {

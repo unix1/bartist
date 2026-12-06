@@ -146,6 +146,14 @@ final class BartAPITests: XCTestCase {
         XCTAssertEqual(BartAPI.formatCompactArrival("5"), "5 min")
     }
 
+    func testStationURLRoundTrip() {
+        let url = BartAPI.stationURL(code: "embr")
+        XCTAssertEqual(url.scheme, "bartist")
+        XCTAssertEqual(BartAPI.stationCode(from: url), "EMBR")
+        XCTAssertNil(BartAPI.stationCode(from: URL(string: "https://bartist.app")!))
+        XCTAssertNil(BartAPI.stationCode(from: URL(string: "bartist://other/EMBR")!))
+    }
+
     func testParseAllDeparturesFlattensSortsAndDoesNotCap() throws {
         let trains = try BartAPI.parseAllDepartures(from: json("""
             {
