@@ -33,6 +33,9 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 
     func applyToWindows() {
+        #if WIDGET_EXTENSION
+        return
+        #else
         for scene in UIApplication.shared.connectedScenes {
             guard let windowScene = scene as? UIWindowScene else { continue }
             windowScene.keyWindow?.overrideUserInterfaceStyle = userInterfaceStyle
@@ -40,6 +43,7 @@ enum Appearance: String, CaseIterable, Identifiable {
                 window.overrideUserInterfaceStyle = userInterfaceStyle
             }
         }
+        #endif
     }
 }
 
@@ -74,6 +78,26 @@ enum Palette {
         dark: UIColor(red: 139 / 255, green: 184 / 255, blue: 232 / 255, alpha: 1)
     ))
 
+    static func background(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: Color(red: 243 / 255, green: 244 / 255, blue: 246 / 255), dark: Color(red: 14 / 255, green: 17 / 255, blue: 22 / 255), system: background)
+    }
+
+    static func row(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: Color(red: 247 / 255, green: 249 / 255, blue: 252 / 255), dark: Color(red: 36 / 255, green: 41 / 255, blue: 54 / 255), system: row)
+    }
+
+    static func text(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: Color(red: 26 / 255, green: 26 / 255, blue: 26 / 255), dark: Color(red: 240 / 255, green: 242 / 255, blue: 245 / 255), system: text)
+    }
+
+    static func muted(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: Color(red: 92 / 255, green: 92 / 255, blue: 92 / 255), dark: Color(red: 155 / 255, green: 163 / 255, blue: 176 / 255), system: muted)
+    }
+
+    static func blueDark(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: Color(red: 43 / 255, green: 95 / 255, blue: 154 / 255), dark: Color(red: 139 / 255, green: 184 / 255, blue: 232 / 255), system: blueDark)
+    }
+
     /// BART Real-Time API `color` / official line colors.
     static func bartLine(_ name: String) -> Color {
         switch name.uppercased() {
@@ -85,6 +109,14 @@ enum Palette {
         case "WHITE", "BEIGE": Color(red: 213 / 255, green: 207 / 255, blue: 163 / 255)
         case "PURPLE": Color(red: 140 / 255, green: 104 / 255, blue: 166 / 255)
         default: muted
+        }
+    }
+
+    private static func pick(_ scheme: ColorScheme?, light: Color, dark: Color, system: Color) -> Color {
+        switch scheme {
+        case .dark: dark
+        case .light: light
+        case nil: system
         }
     }
 

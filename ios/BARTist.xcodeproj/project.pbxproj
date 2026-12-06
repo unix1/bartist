@@ -11,11 +11,17 @@
 		30A73710F649DC08969D3FC4 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC790FB0BC0698DD13298F17 /* Palette.swift */; };
 		39F8E73EBF67FA104E500228 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E368CEA5EF60A8FF067846 /* SettingsView.swift */; };
 		3AD0EDB644376362C17F8048 /* BartAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E873CDAB2E1CECA8771FCAD /* BartAPITests.swift */; };
+		3D268987AA36B18B63855DBF /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9AA85E4E5CE32BA8ED0A889 /* Configuration.swift */; };
 		56ABA71883149C04EF4952AD /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22312D50CAF10B105DF8C01 /* MapView.swift */; };
 		6897E08B7290214D2C62C7EC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 01CDEB598B1C653424634CD1 /* PrivacyInfo.xcprivacy */; };
+		9AD07117B582DFB7CF81CC06 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC790FB0BC0698DD13298F17 /* Palette.swift */; };
 		A753AAB7FD14503755724553 /* BrandTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29102311A51C35BB968021C /* BrandTitle.swift */; };
+		A8CA462A46415EBB13C930E7 /* BartAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E29C70B1782E67282542E2C /* BartAPI.swift */; };
+		B0BAAB7DC4836093AFD0CCC0 /* BARTistWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2FF451A8854737FA3B22C1 /* BARTistWidget.swift */; };
 		B6730457762443221FBC65C0 /* TrainsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F19F019489443077A3352C9D /* TrainsView.swift */; };
+		B724119A38E37EB206EEDC3D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47077E23A5F7F76D7E41C16B /* PrivacyInfo.xcprivacy */; };
 		C28827BF8623847BE6EA7719 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 680A7D63BAAC224E2D694B1B /* SnapshotHelper.swift */; };
+		C3635A06D952E648552288E0 /* BARTistWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CDCA5C37A8E44A485AB7D4EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9200FB89E5CCC7A1D5CBDA28 /* Assets.xcassets */; };
 		D609B7AFB8226818A52E7250 /* BARTistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7321A6945F4664D77B59F1AC /* BARTistApp.swift */; };
 		DBE44DBF4C33FD20B1FBB81B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2848FB9EE2AE04E5FF884D49 /* RootView.swift */; };
@@ -37,23 +43,49 @@
 			remoteGlobalIDString = 8F52F427E78515AE5E8B37B0;
 			remoteInfo = BARTist;
 		};
+		FB1169E4293F8B4EDB574636 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 165E7AE153D78A33DAB43D87 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C55DFB1ACE26F52784B28F33;
+			remoteInfo = BARTistWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5665C2B5BEFBE9FE5A5D1B4A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C3635A06D952E648552288E0 /* BARTistWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		01CDEB598B1C653424634CD1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BARTistWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21A308DC7D9E26433647BB19 /* BARTist.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BARTist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2848FB9EE2AE04E5FF884D49 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		2E873CDAB2E1CECA8771FCAD /* BartAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BartAPITests.swift; sourceTree = "<group>"; };
+		47077E23A5F7F76D7E41C16B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4E29C70B1782E67282542E2C /* BartAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BartAPI.swift; sourceTree = "<group>"; };
 		680A7D63BAAC224E2D694B1B /* SnapshotHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
 		6A0EA8E88D71668E440795FA /* BARTistUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BARTistUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7321A6945F4664D77B59F1AC /* BARTistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BARTistApp.swift; sourceTree = "<group>"; };
 		734E791D2CE2F9120BEAB571 /* Screenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screenshots.swift; sourceTree = "<group>"; };
 		85E368CEA5EF60A8FF067846 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		893868D3DEBDAB4EC967C13B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8E428FD251DFC26A276349A2 /* BARTistTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BARTistTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9200FB89E5CCC7A1D5CBDA28 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A22312D50CAF10B105DF8C01 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		C29102311A51C35BB968021C /* BrandTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandTitle.swift; sourceTree = "<group>"; };
+		DC2FF451A8854737FA3B22C1 /* BARTistWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BARTistWidget.swift; sourceTree = "<group>"; };
+		E9AA85E4E5CE32BA8ED0A889 /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		EC790FB0BC0698DD13298F17 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		F19F019489443077A3352C9D /* TrainsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -76,12 +108,24 @@
 			path = BARTistUITests;
 			sourceTree = "<group>";
 		};
+		6A3676C3FE55A2562511D7EA /* BARTistWidget */ = {
+			isa = PBXGroup;
+			children = (
+				DC2FF451A8854737FA3B22C1 /* BARTistWidget.swift */,
+				E9AA85E4E5CE32BA8ED0A889 /* Configuration.swift */,
+				893868D3DEBDAB4EC967C13B /* Info.plist */,
+				47077E23A5F7F76D7E41C16B /* PrivacyInfo.xcprivacy */,
+			);
+			path = BARTistWidget;
+			sourceTree = "<group>";
+		};
 		8481DB87AFD63FE0BEFA6EF3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				21A308DC7D9E26433647BB19 /* BARTist.app */,
 				8E428FD251DFC26A276349A2 /* BARTistTests.xctest */,
 				6A0EA8E88D71668E440795FA /* BARTistUITests.xctest */,
+				1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,6 +136,7 @@
 				E16F987D212F23B248061034 /* BARTist */,
 				00D9179D9172E42CD513B3B7 /* BARTistTests */,
 				3171559AAFF4E850087AF43E /* BARTistUITests */,
+				6A3676C3FE55A2562511D7EA /* BARTistWidget */,
 				8481DB87AFD63FE0BEFA6EF3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -122,10 +167,12 @@
 			buildPhases = (
 				1ABFCDA3AACC546D94A79E38 /* Sources */,
 				1A322106D088814F00C07832 /* Resources */,
+				5665C2B5BEFBE9FE5A5D1B4A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				58C8DDC367721FC8DC19F01A /* PBXTargetDependency */,
 			);
 			name = BARTist;
 			packageProductDependencies = (
@@ -133,6 +180,24 @@
 			productName = BARTist;
 			productReference = 21A308DC7D9E26433647BB19 /* BARTist.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C55DFB1ACE26F52784B28F33 /* BARTistWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 060D4109471BFA04B2241045 /* Build configuration list for PBXNativeTarget "BARTistWidget" */;
+			buildPhases = (
+				41DCCE55E345F76546609828 /* Sources */,
+				6E8CE43116B440BF00DE0404 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BARTistWidget;
+			packageProductDependencies = (
+			);
+			productName = BARTistWidget;
+			productReference = 1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		C8A43BB9B596423591E8305D /* BARTistUITests */ = {
 			isa = PBXNativeTarget;
@@ -182,6 +247,9 @@
 					8F52F427E78515AE5E8B37B0 = {
 						ProvisioningStyle = Automatic;
 					};
+					C55DFB1ACE26F52784B28F33 = {
+						ProvisioningStyle = Automatic;
+					};
 					C8A43BB9B596423591E8305D = {
 						ProvisioningStyle = Automatic;
 						TestTargetID = 8F52F427E78515AE5E8B37B0;
@@ -208,6 +276,7 @@
 				8F52F427E78515AE5E8B37B0 /* BARTist */,
 				D1EC3E2A7C7E6E980C75DEF6 /* BARTistTests */,
 				C8A43BB9B596423591E8305D /* BARTistUITests */,
+				C55DFB1ACE26F52784B28F33 /* BARTistWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -219,6 +288,14 @@
 			files = (
 				CDCA5C37A8E44A485AB7D4EA /* Assets.xcassets in Resources */,
 				6897E08B7290214D2C62C7EC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E8CE43116B440BF00DE0404 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B724119A38E37EB206EEDC3D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -237,6 +314,17 @@
 				DBE44DBF4C33FD20B1FBB81B /* RootView.swift in Sources */,
 				39F8E73EBF67FA104E500228 /* SettingsView.swift in Sources */,
 				B6730457762443221FBC65C0 /* TrainsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		41DCCE55E345F76546609828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0BAAB7DC4836093AFD0CCC0 /* BARTistWidget.swift in Sources */,
+				A8CA462A46415EBB13C930E7 /* BartAPI.swift in Sources */,
+				3D268987AA36B18B63855DBF /* Configuration.swift in Sources */,
+				9AD07117B582DFB7CF81CC06 /* Palette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -260,6 +348,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		58C8DDC367721FC8DC19F01A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C55DFB1ACE26F52784B28F33 /* BARTistWidget */;
+			targetProxy = FB1169E4293F8B4EDB574636 /* PBXContainerItemProxy */;
+		};
 		8AA4F4302637416185931CB8 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 8F52F427E78515AE5E8B37B0 /* BARTist */;
@@ -324,6 +417,25 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BARTist.app/BARTist";
+			};
+			name = Debug;
+		};
+		3E520A4CC07E4E58F940F922 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BARTistWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BARTist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = app.bartist.widget;
+				PRODUCT_NAME = BARTistWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG WIDGET_EXTENSION";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -452,6 +564,25 @@
 			};
 			name = Debug;
 		};
+		53ADC494C3AE6D591934AE66 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BARTistWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BARTist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = app.bartist.widget;
+				PRODUCT_NAME = BARTistWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		6392B5E9A9BD5B2AFF63B731 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -523,6 +654,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		060D4109471BFA04B2241045 /* Build configuration list for PBXNativeTarget "BARTistWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E520A4CC07E4E58F940F922 /* Debug */,
+				53ADC494C3AE6D591934AE66 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		3011D3BCFB06E10D5F718031 /* Build configuration list for PBXNativeTarget "BARTist" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

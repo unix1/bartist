@@ -15,6 +15,10 @@ targets:
     platform: iOS
     sources:
       - path: BARTist
+    dependencies:
+      - target: BARTistWidget
+        embed: true
+        codeSign: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.bartist
@@ -57,6 +61,31 @@ targets:
         TEST_TARGET_NAME: BARTist
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: 1
+  BARTistWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - BARTistWidget
+      - BARTist/BartAPI.swift
+      - BARTist/Palette.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.bartist.widget
+        PRODUCT_NAME: BARTistWidget
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: 1
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: BARTistWidget/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: BARTist
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG WIDGET_EXTENSION
+        Release:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: WIDGET_EXTENSION
 schemes:
   BARTist:
     build:

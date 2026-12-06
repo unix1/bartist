@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 private let autoRefreshInterval: Duration = .seconds(30)
 
@@ -273,6 +274,7 @@ final class TrainStore {
             let next = try await BartAPI.loadDepartures(code: selectedCode)
             destinations = next
             status = next.isEmpty ? "No trains at this time." : ""
+            WidgetCenter.shared.reloadTimelines(ofKind: BartAPI.widgetKind)
         } catch is CancellationError {
             return
         } catch {
