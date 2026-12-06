@@ -19,7 +19,7 @@ struct DeparturesWidget: Widget {
             DeparturesWidgetView(entry: entry)
         }
         .configurationDisplayName("Departures")
-        .description("Upcoming trains for one station and direction.")
+        .description("Trains for one station and direction.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .promptsForUserConfigurationIfAvailable()
         .containerBackgroundLocked()

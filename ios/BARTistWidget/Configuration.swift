@@ -4,7 +4,7 @@ import WidgetKit
 
 struct DeparturesConfigurationIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Departures"
-    static var description = IntentDescription("Upcoming trains for one station and direction.")
+    static var description = IntentDescription("Trains for one station and direction.")
 
     @Parameter(title: "Station")
     var station: StationEntity?
