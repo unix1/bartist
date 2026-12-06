@@ -67,6 +67,11 @@ struct DeparturesEntry: TimelineEntry {
             Departure(destinationCode: "DUBL", minutes: "12", length: "10", color: "BLUE", direction: "South"),
             Departure(destinationCode: "MLBR", minutes: "15", length: "8", color: "RED", direction: "South"),
             Departure(destinationCode: "DALY", minutes: "20", length: "10", color: "GREEN", direction: "South"),
+            Departure(destinationCode: "RICH", minutes: "24", length: "8", color: "ORANGE", direction: "South"),
+            Departure(destinationCode: "SFIA", minutes: "28", length: "10", color: "YELLOW", direction: "South"),
+            Departure(destinationCode: "DUBL", minutes: "32", length: "10", color: "BLUE", direction: "South"),
+            Departure(destinationCode: "MLBR", minutes: "36", length: "8", color: "RED", direction: "South"),
+            Departure(destinationCode: "DALY", minutes: "40", length: "10", color: "GREEN", direction: "South"),
         ],
         pageKey: "placeholder",
         status: ""
@@ -148,8 +153,20 @@ struct DeparturesWidgetView: View {
     @Environment(\.widgetFamily) private var family
     private var scheme: ColorScheme? { entry.appearance.colorScheme }
 
-    private var pageSize: Int {
+    private var columns: Int {
         family == .systemSmall ? 2 : 5
+    }
+
+    private var pageSize: Int {
+        columns * 2
+    }
+
+    private var chipRows: [[Departure]] {
+        let items = slice.items
+        guard !items.isEmpty else { return [] }
+        return stride(from: 0, to: items.count, by: columns).map { start in
+            Array(items[start..<min(start + columns, items.count)])
+        }
     }
 
     private var slice: DeparturePage {
@@ -196,9 +213,13 @@ struct DeparturesWidgetView: View {
                         .foregroundStyle(Palette.muted(for: scheme))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 } else {
-                    HStack(spacing: 6) {
-                        ForEach(Array(slice.items.enumerated()), id: \.offset) { _, train in
-                            WidgetTrainChip(train: train, compact: true, scheme: scheme)
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(Array(chipRows.enumerated()), id: \.offset) { _, row in
+                            HStack(spacing: 6) {
+                                ForEach(Array(row.enumerated()), id: \.offset) { _, train in
+                                    WidgetTrainChip(train: train, compact: true, scheme: scheme)
+                                }
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -270,9 +291,9 @@ private struct WidgetTrainChip: View {
                 Text(BartAPI.formatCompactArrival(train.minutes))
                     .foregroundStyle(Palette.muted(for: scheme))
             }
-            .font(compact ? .caption : .subheadline)
-            .padding(.horizontal, compact ? 6 : 8)
-            .padding(.vertical, compact ? 4 : 6)
+            .font(compact ? .caption2 : .subheadline)
+            .padding(.horizontal, compact ? 5 : 8)
+            .padding(.vertical, compact ? 2 : 6)
         }
         .background(Palette.row(for: scheme).overlay(train.color.isEmpty ? Color.clear : line.opacity(0.14)))
         .clipShape(RoundedRectangle(cornerRadius: 8))
