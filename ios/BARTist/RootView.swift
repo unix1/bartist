@@ -11,11 +11,10 @@ struct RootView: View {
     @State private var tab = RootTab.trains
     @State private var wideLandscape = false
     @State private var openedStation: String?
-    @State private var openNonce = 0
 
     var body: some View {
         TabView(selection: $tab) {
-            TrainsView(isSelected: tab == .trains, openedStation: openedStation, openNonce: openNonce)
+            TrainsView(isSelected: tab == .trains, openedStation: openedStation)
                 .tabItem {
                     Label("Trains", systemImage: "tram.fill")
                 }
@@ -36,7 +35,6 @@ struct RootView: View {
             guard let code = BartSettings.stationCode(from: url) else { return }
             tab = .trains
             openedStation = code
-            openNonce += 1
         }
         .onAppear { appearance.applyToWindows() }
         .onChange(of: appearance) { _, next in
