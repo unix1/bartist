@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct BARTistApp: App {
     init() {
-        BartAPI.migrateSharedSettings()
+        BartSettings.migrateSharedSettings()
     }
 
     var body: some Scene {

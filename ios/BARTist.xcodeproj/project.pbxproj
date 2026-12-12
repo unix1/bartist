@@ -7,7 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A0D85EA4368EBB86AC58FDB /* BartSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057253462D7C7E37A6C617BB /* BartSettings.swift */; };
 		161CBA77276930A61D0B22AF /* Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734E791D2CE2F9120BEAB571 /* Screenshots.swift */; };
+		1AD518091A7C5E6B92134373 /* Departures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F78B5CE403AFE2114895B27 /* Departures.swift */; };
+		1F2F17DE4B304ECAD88DA86E /* Departures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F78B5CE403AFE2114895B27 /* Departures.swift */; };
+		2FF25626F02FA73B072497C8 /* BartSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057253462D7C7E37A6C617BB /* BartSettings.swift */; };
 		30A73710F649DC08969D3FC4 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC790FB0BC0698DD13298F17 /* Palette.swift */; };
 		39F8E73EBF67FA104E500228 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E368CEA5EF60A8FF067846 /* SettingsView.swift */; };
 		3AD0EDB644376362C17F8048 /* BartAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E873CDAB2E1CECA8771FCAD /* BartAPITests.swift */; };
@@ -69,10 +73,12 @@
 /* Begin PBXFileReference section */
 		01CDEB598B1C653424634CD1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		048D9A55231B422D1C992E45 /* BARTist.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BARTist.entitlements; sourceTree = "<group>"; };
+		057253462D7C7E37A6C617BB /* BartSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BartSettings.swift; sourceTree = "<group>"; };
 		1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BARTistWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21A308DC7D9E26433647BB19 /* BARTist.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BARTist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2848FB9EE2AE04E5FF884D49 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		2E873CDAB2E1CECA8771FCAD /* BartAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BartAPITests.swift; sourceTree = "<group>"; };
+		3F78B5CE403AFE2114895B27 /* Departures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Departures.swift; sourceTree = "<group>"; };
 		47077E23A5F7F76D7E41C16B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4E29C70B1782E67282542E2C /* BartAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BartAPI.swift; sourceTree = "<group>"; };
 		6741BD719B840555D532BBB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -152,7 +158,9 @@
 				4E29C70B1782E67282542E2C /* BartAPI.swift */,
 				048D9A55231B422D1C992E45 /* BARTist.entitlements */,
 				7321A6945F4664D77B59F1AC /* BARTistApp.swift */,
+				057253462D7C7E37A6C617BB /* BartSettings.swift */,
 				C29102311A51C35BB968021C /* BrandTitle.swift */,
+				3F78B5CE403AFE2114895B27 /* Departures.swift */,
 				6741BD719B840555D532BBB5 /* Info.plist */,
 				A22312D50CAF10B105DF8C01 /* MapView.swift */,
 				EC790FB0BC0698DD13298F17 /* Palette.swift */,
@@ -314,7 +322,9 @@
 			files = (
 				D609B7AFB8226818A52E7250 /* BARTistApp.swift in Sources */,
 				FA7A8C08B4567E5DC30F5446 /* BartAPI.swift in Sources */,
+				0A0D85EA4368EBB86AC58FDB /* BartSettings.swift in Sources */,
 				A753AAB7FD14503755724553 /* BrandTitle.swift in Sources */,
+				1AD518091A7C5E6B92134373 /* Departures.swift in Sources */,
 				56ABA71883149C04EF4952AD /* MapView.swift in Sources */,
 				30A73710F649DC08969D3FC4 /* Palette.swift in Sources */,
 				DBE44DBF4C33FD20B1FBB81B /* RootView.swift in Sources */,
@@ -329,7 +339,9 @@
 			files = (
 				B0BAAB7DC4836093AFD0CCC0 /* BARTistWidget.swift in Sources */,
 				A8CA462A46415EBB13C930E7 /* BartAPI.swift in Sources */,
+				2FF25626F02FA73B072497C8 /* BartSettings.swift in Sources */,
 				3D268987AA36B18B63855DBF /* Configuration.swift in Sources */,
+				1F2F17DE4B304ECAD88DA86E /* Departures.swift in Sources */,
 				9AD07117B582DFB7CF81CC06 /* Palette.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

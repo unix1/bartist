@@ -3,9 +3,9 @@ import XCTest
 
 final class BartAPITests: XCTestCase {
     func testFormatArrival() {
-        XCTAssertEqual(BartAPI.formatArrival("Leaving"), "leaving now")
-        XCTAssertEqual(BartAPI.formatArrival("5"), "in 5 min")
-        XCTAssertEqual(BartAPI.formatArrival("0"), "in 0 min")
+        XCTAssertEqual(ArrivalText.display("Leaving"), "leaving now")
+        XCTAssertEqual(ArrivalText.display("5"), "in 5 min")
+        XCTAssertEqual(ArrivalText.display("0"), "in 0 min")
     }
 
     func testParseStationsArray() throws {
@@ -142,16 +142,16 @@ final class BartAPITests: XCTestCase {
     }
 
     func testFormatCompactArrival() {
-        XCTAssertEqual(BartAPI.formatCompactArrival("Leaving"), "now")
-        XCTAssertEqual(BartAPI.formatCompactArrival("5"), "5 min")
+        XCTAssertEqual(ArrivalText.compact("Leaving"), "now")
+        XCTAssertEqual(ArrivalText.compact("5"), "5 min")
     }
 
     func testStationURLRoundTrip() {
-        let url = BartAPI.stationURL(code: "embr")
+        let url = BartSettings.stationURL(code: "embr")
         XCTAssertEqual(url.scheme, "bartist")
-        XCTAssertEqual(BartAPI.stationCode(from: url), "EMBR")
-        XCTAssertNil(BartAPI.stationCode(from: URL(string: "https://bartist.app")!))
-        XCTAssertNil(BartAPI.stationCode(from: URL(string: "bartist://other/EMBR")!))
+        XCTAssertEqual(BartSettings.stationCode(from: url), "EMBR")
+        XCTAssertNil(BartSettings.stationCode(from: URL(string: "https://bartist.app")!))
+        XCTAssertNil(BartSettings.stationCode(from: URL(string: "bartist://other/EMBR")!))
     }
 
     func testParseAllDeparturesFlattensSortsAndDoesNotCap() throws {
@@ -195,11 +195,11 @@ final class BartAPITests: XCTestCase {
             Departure(destinationCode: "RICH", minutes: "2", length: "8", color: "RED", direction: "North"),
         ]
         XCTAssertEqual(
-            BartAPI.filterDepartures(trains, colors: []).map(\.destinationCode),
+            trains.filtered(byColors: []).map(\.destinationCode),
             ["RICH", "DALY"]
         )
         XCTAssertEqual(
-            BartAPI.filterDepartures(trains, colors: ["green"]).map(\.destinationCode),
+            trains.filtered(byColors: ["green"]).map(\.destinationCode),
             ["DALY"]
         )
     }
@@ -208,21 +208,21 @@ final class BartAPITests: XCTestCase {
         let trains = (0..<4).map {
             Departure(destinationCode: "DALY", minutes: "\($0)", length: "8", color: "BLUE", direction: "South")
         }
-        let first = BartAPI.page(trains, offset: 0, count: 3)
+        let first = trains.page(offset: 0, count: 3)
         XCTAssertEqual(first.items.map(\.minutes), ["0", "1", "2"])
         XCTAssertEqual(first.offset, 0)
         XCTAssertFalse(first.hasPrev)
         XCTAssertTrue(first.hasNext)
 
-        let last = BartAPI.page(trains, offset: 3, count: 3)
+        let last = trains.page(offset: 3, count: 3)
         XCTAssertEqual(last.items.map(\.minutes), ["3"])
         XCTAssertEqual(last.offset, 3)
         XCTAssertTrue(last.hasPrev)
         XCTAssertFalse(last.hasNext)
 
-        let clamped = BartAPI.page(trains, offset: 99, count: 3)
+        let clamped = trains.page(offset: 99, count: 3)
         XCTAssertEqual(clamped.offset, 3)
-        XCTAssertEqual(BartAPI.page([], offset: 0, count: 3).items, [])
+        XCTAssertEqual([Departure]().page(offset: 0, count: 3).items, [])
     }
 
     func testParseRouteColorsAndStationLines() throws {

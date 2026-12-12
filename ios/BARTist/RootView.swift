@@ -33,7 +33,7 @@ struct RootView: View {
         }
         .preferredColorScheme(appearance.colorScheme)
         .onOpenURL { url in
-            guard let code = BartAPI.stationCode(from: url) else { return }
+            guard let code = BartSettings.stationCode(from: url) else { return }
             tab = .trains
             openedStation = code
             openNonce += 1

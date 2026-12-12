@@ -13,9 +13,11 @@ SwiftUI iOS app for BART train departures and a zoomable system map. Keep it ext
 ## Layout
 
 - `BARTist/BARTistApp.swift`, `RootView.swift` — `TabView` (Trains / Map / Settings)
-- `BARTist/BartAPI.swift` — BART fetch helpers
+- `BARTist/BartAPI.swift` — BART HTTP, cache, and JSON → app types
+- `BARTist/BartSettings.swift` — selected station, Color trains, app group, widget URLs
+- `BARTist/Departures.swift` — filter, page, and arrival labels for `[Departure]`
 - `BARTist/TrainsView.swift`, `MapView.swift`, `SettingsView.swift`, `BrandTitle.swift`, `Palette.swift`
-- `BARTistWidget/` — WidgetKit extension (`app.bartist.widget`). Shares `BartAPI.swift` and `Palette.swift`.
+- `BARTistWidget/` — WidgetKit extension (`app.bartist.widget`). Shares `BartAPI.swift`, `BartSettings.swift`, `Departures.swift`, and `Palette.swift`.
 - `BARTist/Assets.xcassets` — app icon, brand icon, daytime/evening maps in light and dark as 2052 PNGs (derivative of BART’s App Map, CC BY 3.0). SVG sources live in `../design/maps/`; `make maps` rasterizes them into the imagesets.
 - `project.yml` — XcodeGen spec
 - `Makefile` — generate, build, run, open, test, screenshots, maps

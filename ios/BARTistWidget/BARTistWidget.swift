@@ -12,7 +12,7 @@ struct BARTistWidgetBundle: WidgetBundle {
 struct DeparturesWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
-            kind: BartAPI.widgetKind,
+            kind: BartSettings.widgetKind,
             intent: DeparturesConfigurationIntent.self,
             provider: DeparturesProvider()
         ) { entry in
@@ -108,13 +108,10 @@ struct DeparturesProvider: AppIntentTimelineProvider {
         }
 
         do {
-            let trains = BartAPI.filterDepartures(
-                try await BartAPI.loadAllDepartures(
-                    code: configuration.stationCode,
-                    direction: configuration.travelDirection
-                ),
-                colors: configuration.selectedColors
-            )
+            let trains = try await BartAPI.loadAllDepartures(
+                code: configuration.stationCode,
+                direction: configuration.travelDirection
+            ).filtered(byColors: configuration.selectedColors)
             var entry = DeparturesEntry(
                 date: Date(),
                 fetchedAt: Date(),
@@ -170,8 +167,7 @@ struct DeparturesWidgetView: View {
     }
 
     private var slice: DeparturePage {
-        BartAPI.page(
-            entry.trains,
+        entry.trains.page(
             offset: WidgetPageStore.offset(for: entry.pageKey),
             count: pageSize
         )
@@ -179,7 +175,7 @@ struct DeparturesWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: family == .systemSmall ? 4 : 8) {
-            Link(destination: BartAPI.stationURL(code: entry.stationCode)) {
+            Link(destination: BartSettings.stationURL(code: entry.stationCode)) {
                 header
             }
             .buttonStyle(.plain)
@@ -188,7 +184,7 @@ struct DeparturesWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Palette.background(for: scheme))
         .containerBackground(Palette.background(for: scheme), for: .widget)
-        .widgetURL(BartAPI.stationURL(code: entry.stationCode))
+        .widgetURL(BartSettings.stationURL(code: entry.stationCode))
     }
 
     private var header: some View {
@@ -285,7 +281,7 @@ private struct WidgetTrainChip: View {
     var scheme: ColorScheme?
 
     var body: some View {
-        let showColor = BartAPI.colorTrains && !train.color.isEmpty
+        let showColor = BartSettings.colorTrains && !train.color.isEmpty
         let line = Palette.bartLine(train.color)
         HStack(spacing: 0) {
             if showColor {
@@ -294,7 +290,7 @@ private struct WidgetTrainChip: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(train.destinationCode)
                     .foregroundStyle(Palette.text(for: scheme))
-                Text(BartAPI.formatCompactArrival(train.minutes))
+                Text(ArrivalText.compact(train.minutes))
                     .foregroundStyle(Palette.muted(for: scheme))
             }
             .font(compact ? .caption2 : .subheadline)
@@ -305,7 +301,7 @@ private struct WidgetTrainChip: View {
         .background(Palette.card(for: scheme).overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(train.destinationCode) \(BartAPI.formatArrival(train.minutes))")
+        .accessibilityLabel("\(train.destinationCode) \(ArrivalText.display(train.minutes))")
     }
 }
 

@@ -73,6 +73,8 @@ targets:
     sources:
       - BARTistWidget
       - BARTist/BartAPI.swift
+      - BARTist/BartSettings.swift
+      - BARTist/Departures.swift
       - BARTist/Palette.swift
     settings:
       base:

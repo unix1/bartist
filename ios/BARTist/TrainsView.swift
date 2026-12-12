@@ -181,7 +181,7 @@ private struct DestinationRow: View {
 
 private struct TrainChip: View {
     let train: Train
-    @AppStorage(BartAPI.colorTrainsKey, store: BartAPI.sharedDefaults) private var colorTrains = true
+    @AppStorage(BartSettings.colorTrainsKey, store: BartSettings.sharedDefaults) private var colorTrains = true
 
     var body: some View {
         let showColor = colorTrains && !train.color.isEmpty
@@ -193,7 +193,7 @@ private struct TrainChip: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(train.length)-car")
                     .foregroundStyle(Palette.text)
-                Text(BartAPI.formatArrival(train.minutes))
+                Text(ArrivalText.display(train.minutes))
                     .foregroundStyle(Palette.muted)
             }
             .font(.body)
@@ -252,7 +252,7 @@ private struct StationPickerView: View {
 @Observable
 final class TrainStore {
     var stations: [Station] = []
-    var selectedCode: String = BartAPI.loadSelectedStation()
+    var selectedCode: String = BartSettings.loadSelectedStation()
     var destinations: [Destination] = []
     var status = ""
     var loading = false
@@ -285,7 +285,7 @@ final class TrainStore {
             let next = try await BartAPI.loadDepartures(code: selectedCode)
             destinations = next
             status = next.isEmpty ? "No trains at this time." : ""
-            WidgetCenter.shared.reloadTimelines(ofKind: BartAPI.widgetKind)
+            WidgetCenter.shared.reloadTimelines(ofKind: BartSettings.widgetKind)
         } catch is CancellationError {
             return
         } catch {
@@ -296,7 +296,7 @@ final class TrainStore {
 
     func selectStation(_ code: String) {
         selectedCode = code
-        BartAPI.saveSelectedStation(code)
+        BartSettings.saveSelectedStation(code)
         pickerOpen = false
     }
 }

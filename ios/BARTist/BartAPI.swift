@@ -2,20 +2,9 @@ import Foundation
 
 enum BartAPI {
     static let defaultStation = "12TH"
-    static let widgetKind = "BARTistDepartures"
-    static let urlScheme = "bartist"
-    static let appGroupID = "group.app.bartist"
-    static let colorTrainsKey = "bartist.colorTrains"
-    static let sharedDefaults = UserDefaults(suiteName: appGroupID) ?? .standard
-
-    static var colorTrains: Bool {
-        if sharedDefaults.object(forKey: colorTrainsKey) == nil { return true }
-        return sharedDefaults.bool(forKey: colorTrainsKey)
-    }
 
     private static let apiKey = "MW9S-E7SL-26DU-VV8V"
     private static let apiBase = URL(string: "https://api.bart.gov/api/")!
-    private static let stationKey = "bartist.station"
     private static let stationsCacheKey = "bartist.stations"
     private static let routesCacheKey = "bartist.routes"
     private static let stationRoutesCacheKey = "bartist.stationRoutes"
@@ -23,52 +12,6 @@ enum BartAPI {
     static let allLines: [BartLine] = [
         "BLUE", "GREEN", "ORANGE", "RED", "YELLOW", "BEIGE", "PURPLE",
     ].map { BartLine(color: $0) }
-
-    static func formatArrival(_ minutes: String) -> String {
-        minutes == "Leaving" ? "leaving now" : "in \(minutes) min"
-    }
-
-    static func formatCompactArrival(_ minutes: String) -> String {
-        minutes == "Leaving" ? "now" : "\(minutes) min"
-    }
-
-    static func loadSelectedStation() -> String {
-        let arguments = ProcessInfo.processInfo.arguments
-        if let flag = arguments.firstIndex(of: "-bartist.station"),
-           arguments.indices.contains(flag + 1) {
-            return arguments[flag + 1]
-        }
-        return UserDefaults.standard.string(forKey: stationKey) ?? defaultStation
-    }
-
-    static func saveSelectedStation(_ code: String) {
-        UserDefaults.standard.set(code, forKey: stationKey)
-    }
-
-    static func migrateSharedSettings() {
-        #if WIDGET_EXTENSION
-        return
-        #else
-        if sharedDefaults.object(forKey: colorTrainsKey) == nil,
-           UserDefaults.standard.object(forKey: colorTrainsKey) != nil {
-            sharedDefaults.set(UserDefaults.standard.bool(forKey: colorTrainsKey), forKey: colorTrainsKey)
-        }
-        #endif
-    }
-
-    static func stationURL(code: String) -> URL {
-        var components = URLComponents()
-        components.scheme = urlScheme
-        components.host = "station"
-        components.path = "/\(code.uppercased())"
-        return components.url!
-    }
-
-    static func stationCode(from url: URL) -> String? {
-        guard url.scheme == urlScheme, url.host == "station" else { return nil }
-        let code = url.path.split(separator: "/").first.map(String.init)?.uppercased() ?? ""
-        return code.isEmpty ? nil : code
-    }
 
     static func loadStations() async throws -> [Station] {
         if let cache = readStationsCache(),
@@ -171,7 +114,7 @@ enum BartAPI {
                 )
             }
         }
-        return uniqueSorted(items)
+        return items.sortedByArrival()
     }
 
     static func parseRouteColors(from data: Data) throws -> [String: String] {
@@ -215,30 +158,6 @@ enum BartAPI {
         return result
     }
 
-    static func filterDepartures(_ items: [Departure], colors: Set<String>) -> [Departure] {
-        let sorted = uniqueSorted(items)
-        let wanted = Set(colors.map { $0.uppercased() }.filter { !$0.isEmpty })
-        guard !wanted.isEmpty else { return sorted }
-        return sorted.filter { wanted.contains($0.color.uppercased()) }
-    }
-
-    static func page(_ items: [Departure], offset: Int, count: Int) -> DeparturePage {
-        let count = max(1, count)
-        let total = items.count
-        guard total > 0 else {
-            return DeparturePage(items: [], offset: 0, hasPrev: false, hasNext: false)
-        }
-        let lastStart = total <= count ? 0 : count * ((total - 1) / count)
-        let start = min(max(0, offset), lastStart)
-        let end = min(start + count, total)
-        return DeparturePage(
-            items: Array(items[start..<end]),
-            offset: start,
-            hasPrev: start > 0,
-            hasNext: end < total
-        )
-    }
-
     // Merged duplicates arrive out of order (and can exceed BART’s usual 3 estimates).
     private static func soonestTrains(_ trains: [Train]) -> [Train] {
         var seen: Set<Train> = []
@@ -247,13 +166,6 @@ enum BartAPI {
             .filter { seen.insert($0).inserted }
             .prefix(3)
             .map { $0 }
-    }
-
-    private static func uniqueSorted(_ items: [Departure]) -> [Departure] {
-        var seen: Set<Departure> = []
-        return items
-            .sorted { arrivalMinutes($0.minutes) < arrivalMinutes($1.minutes) }
-            .filter { seen.insert($0).inserted }
     }
 
     private static func arrivalMinutes(_ minutes: String) -> Int {
@@ -420,13 +332,6 @@ struct Departure: Hashable, Codable {
     var length: String
     var color: String
     var direction: String
-}
-
-struct DeparturePage: Equatable {
-    var items: [Departure]
-    var offset: Int
-    var hasPrev: Bool
-    var hasNext: Bool
 }
 
 struct StationRoutes: Codable, Equatable {

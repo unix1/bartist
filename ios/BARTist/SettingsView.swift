@@ -9,7 +9,7 @@ private enum SettingsPage: Hashable {
 struct SettingsView: View {
     @AppStorage("bartist.appearance") private var appearance = Appearance.system
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
-    @AppStorage(BartAPI.colorTrainsKey, store: BartAPI.sharedDefaults) private var colorTrains = true
+    @AppStorage(BartSettings.colorTrainsKey, store: BartSettings.sharedDefaults) private var colorTrains = true
     @Environment(\.isWideLandscape) private var wideLandscape
     @State private var page: SettingsPage?
     @State private var foldDivides = false
@@ -67,7 +67,7 @@ struct SettingsView: View {
                     Toggle("Color trains", isOn: $colorTrains)
                         .accessibilityIdentifier("color-trains-row")
                         .onChange(of: colorTrains) { _, _ in
-                            WidgetCenter.shared.reloadTimelines(ofKind: BartAPI.widgetKind)
+                            WidgetCenter.shared.reloadTimelines(ofKind: BartSettings.widgetKind)
                         }
                 }
 
