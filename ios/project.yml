@@ -35,6 +35,11 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.travel
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+    entitlements:
+      path: BARTist/BARTist.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.bartist
   BARTistTests:
     type: bundle.unit-test
     platform: iOS
@@ -87,6 +92,11 @@ targets:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG WIDGET_EXTENSION
         Release:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: WIDGET_EXTENSION
+    entitlements:
+      path: BARTistWidget/BARTistWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.bartist
 schemes:
   BARTist:
     build:

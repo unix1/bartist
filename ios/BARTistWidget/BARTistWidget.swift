@@ -186,6 +186,7 @@ struct DeparturesWidgetView: View {
             trainRow
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Palette.background(for: scheme))
         .containerBackground(Palette.background(for: scheme), for: .widget)
         .widgetURL(BartAPI.stationURL(code: entry.stationCode))
     }
@@ -284,9 +285,10 @@ private struct WidgetTrainChip: View {
     var scheme: ColorScheme?
 
     var body: some View {
+        let showColor = BartAPI.colorTrains && !train.color.isEmpty
         let line = Palette.bartLine(train.color)
         HStack(spacing: 0) {
-            if !train.color.isEmpty {
+            if showColor {
                 line.frame(width: 4)
             }
             VStack(alignment: .leading, spacing: 1) {
@@ -299,7 +301,8 @@ private struct WidgetTrainChip: View {
             .padding(.horizontal, compact ? 5 : 8)
             .padding(.vertical, compact ? 2 : 6)
         }
-        .background(Palette.row(for: scheme).overlay(train.color.isEmpty ? Color.clear : line.opacity(0.14)))
+        .frame(maxHeight: .infinity)
+        .background(Palette.card(for: scheme).overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(train.destinationCode) \(BartAPI.formatArrival(train.minutes))")

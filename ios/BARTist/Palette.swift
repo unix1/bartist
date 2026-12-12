@@ -82,6 +82,10 @@ enum Palette {
         pick(scheme, light: Color(red: 243 / 255, green: 244 / 255, blue: 246 / 255), dark: Color(red: 14 / 255, green: 17 / 255, blue: 22 / 255), system: background)
     }
 
+    static func card(for scheme: ColorScheme?) -> Color {
+        pick(scheme, light: .white, dark: Color(red: 26 / 255, green: 30 / 255, blue: 39 / 255), system: card)
+    }
+
     static func row(for scheme: ColorScheme?) -> Color {
         pick(scheme, light: Color(red: 247 / 255, green: 249 / 255, blue: 252 / 255), dark: Color(red: 36 / 255, green: 41 / 255, blue: 54 / 255), system: row)
     }

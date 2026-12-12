@@ -181,7 +181,7 @@ private struct DestinationRow: View {
 
 private struct TrainChip: View {
     let train: Train
-    @AppStorage("bartist.colorTrains") private var colorTrains = true
+    @AppStorage(BartAPI.colorTrainsKey, store: BartAPI.sharedDefaults) private var colorTrains = true
 
     var body: some View {
         let showColor = colorTrains && !train.color.isEmpty

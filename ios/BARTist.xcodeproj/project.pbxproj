@@ -68,6 +68,7 @@
 
 /* Begin PBXFileReference section */
 		01CDEB598B1C653424634CD1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		048D9A55231B422D1C992E45 /* BARTist.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BARTist.entitlements; sourceTree = "<group>"; };
 		1D89A1E0E87149EC7BEEB312 /* BARTistWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BARTistWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21A308DC7D9E26433647BB19 /* BARTist.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BARTist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2848FB9EE2AE04E5FF884D49 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -84,6 +85,7 @@
 		8E428FD251DFC26A276349A2 /* BARTistTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BARTistTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9200FB89E5CCC7A1D5CBDA28 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A22312D50CAF10B105DF8C01 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
+		AB8B03512D758CEC5DC1E0CA /* BARTistWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BARTistWidget.entitlements; sourceTree = "<group>"; };
 		C29102311A51C35BB968021C /* BrandTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandTitle.swift; sourceTree = "<group>"; };
 		DC2FF451A8854737FA3B22C1 /* BARTistWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BARTistWidget.swift; sourceTree = "<group>"; };
 		E9AA85E4E5CE32BA8ED0A889 /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
@@ -112,6 +114,7 @@
 		6A3676C3FE55A2562511D7EA /* BARTistWidget */ = {
 			isa = PBXGroup;
 			children = (
+				AB8B03512D758CEC5DC1E0CA /* BARTistWidget.entitlements */,
 				DC2FF451A8854737FA3B22C1 /* BARTistWidget.swift */,
 				E9AA85E4E5CE32BA8ED0A889 /* Configuration.swift */,
 				893868D3DEBDAB4EC967C13B /* Info.plist */,
@@ -147,6 +150,7 @@
 			children = (
 				9200FB89E5CCC7A1D5CBDA28 /* Assets.xcassets */,
 				4E29C70B1782E67282542E2C /* BartAPI.swift */,
+				048D9A55231B422D1C992E45 /* BARTist.entitlements */,
 				7321A6945F4664D77B59F1AC /* BARTistApp.swift */,
 				C29102311A51C35BB968021C /* BrandTitle.swift */,
 				6741BD719B840555D532BBB5 /* Info.plist */,
@@ -425,6 +429,7 @@
 		3E520A4CC07E4E58F940F922 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = BARTistWidget/BARTistWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BARTistWidget/Info.plist;
@@ -569,6 +574,7 @@
 		53ADC494C3AE6D591934AE66 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = BARTistWidget/BARTistWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BARTistWidget/Info.plist;
@@ -589,6 +595,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = BARTist/BARTist.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -615,6 +622,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = BARTist/BARTist.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;

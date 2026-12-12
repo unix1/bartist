@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 private enum SettingsPage: Hashable {
     case appearance
@@ -8,7 +9,7 @@ private enum SettingsPage: Hashable {
 struct SettingsView: View {
     @AppStorage("bartist.appearance") private var appearance = Appearance.system
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
-    @AppStorage("bartist.colorTrains") private var colorTrains = true
+    @AppStorage(BartAPI.colorTrainsKey, store: BartAPI.sharedDefaults) private var colorTrains = true
     @Environment(\.isWideLandscape) private var wideLandscape
     @State private var page: SettingsPage?
     @State private var foldDivides = false
@@ -65,6 +66,9 @@ struct SettingsView: View {
                         .accessibilityIdentifier("auto-refresh-row")
                     Toggle("Color trains", isOn: $colorTrains)
                         .accessibilityIdentifier("color-trains-row")
+                        .onChange(of: colorTrains) { _, _ in
+                            WidgetCenter.shared.reloadTimelines(ofKind: BartAPI.widgetKind)
+                        }
                 }
 
                 Section {

@@ -4,6 +4,14 @@ enum BartAPI {
     static let defaultStation = "12TH"
     static let widgetKind = "BARTistDepartures"
     static let urlScheme = "bartist"
+    static let appGroupID = "group.app.bartist"
+    static let colorTrainsKey = "bartist.colorTrains"
+    static let sharedDefaults = UserDefaults(suiteName: appGroupID) ?? .standard
+
+    static var colorTrains: Bool {
+        if sharedDefaults.object(forKey: colorTrainsKey) == nil { return true }
+        return sharedDefaults.bool(forKey: colorTrainsKey)
+    }
 
     private static let apiKey = "MW9S-E7SL-26DU-VV8V"
     private static let apiBase = URL(string: "https://api.bart.gov/api/")!
@@ -35,6 +43,17 @@ enum BartAPI {
 
     static func saveSelectedStation(_ code: String) {
         UserDefaults.standard.set(code, forKey: stationKey)
+    }
+
+    static func migrateSharedSettings() {
+        #if WIDGET_EXTENSION
+        return
+        #else
+        if sharedDefaults.object(forKey: colorTrainsKey) == nil,
+           UserDefaults.standard.object(forKey: colorTrainsKey) != nil {
+            sharedDefaults.set(UserDefaults.standard.bool(forKey: colorTrainsKey), forKey: colorTrainsKey)
+        }
+        #endif
     }
 
     static func stationURL(code: String) -> URL {
