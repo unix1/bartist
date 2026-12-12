@@ -121,6 +121,7 @@ enum Palette {
         case .dark: dark
         case .light: light
         case nil: system
+        @unknown default: system
         }
     }
 
