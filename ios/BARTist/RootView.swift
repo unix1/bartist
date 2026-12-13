@@ -10,10 +10,11 @@ struct RootView: View {
     @AppStorage("bartist.appearance") private var appearance = Appearance.system
     @State private var tab = RootTab.trains
     @State private var wideLandscape = false
+    @State private var openedStation: String?
 
     var body: some View {
         TabView(selection: $tab) {
-            TrainsView(isSelected: tab == .trains)
+            TrainsView(isSelected: tab == .trains, openedStation: openedStation)
                 .tabItem {
                     Label("Trains", systemImage: "tram.fill")
                 }
@@ -30,6 +31,11 @@ struct RootView: View {
                 .tag(RootTab.settings)
         }
         .preferredColorScheme(appearance.colorScheme)
+        .onOpenURL { url in
+            guard let code = BartSettings.stationCode(from: url) else { return }
+            tab = .trains
+            openedStation = code
+        }
         .onAppear { appearance.applyToWindows() }
         .onChange(of: appearance) { _, next in
             next.applyToWindows()
