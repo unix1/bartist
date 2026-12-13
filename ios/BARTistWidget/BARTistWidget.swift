@@ -296,9 +296,8 @@ private struct WidgetTrainChip: View {
         .background(Palette.card(for: scheme).overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay {
-            if showColor {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(line.opacity(0.6), lineWidth: 1)
-            }
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(showColor ? line.opacity(0.6) : Palette.line(for: scheme), lineWidth: 1)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(train.destinationCode) \(ArrivalText.display(train.minutes))")

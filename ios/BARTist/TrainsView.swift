@@ -199,9 +199,8 @@ private struct TrainChip: View {
         .background(Palette.row.overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay {
-            if showColor {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(line.opacity(0.6), lineWidth: 1)
-            }
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(showColor ? line.opacity(0.6) : Palette.line, lineWidth: 1)
         }
     }
 }
