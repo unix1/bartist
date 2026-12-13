@@ -5,7 +5,7 @@ private let autoRefreshInterval: Duration = .seconds(30)
 
 struct TrainsView: View {
     var isSelected = true
-    var openedStation: String?
+    @Binding var openedStation: String?
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
     @Environment(\.isWideLandscape) private var wideLandscape
@@ -17,7 +17,7 @@ struct TrainsView: View {
             trainsPane
                 .toolbar(.hidden, for: .navigationBar)
                 .sheet(isPresented: $store.pickerOpen) {
-                    StationPickerView(store: store)
+                    StationPickerView(store: store, openedStation: $openedStation)
                 }
                 .task(id: isSelected) {
                     guard isSelected else { return }
@@ -207,6 +207,7 @@ private struct TrainChip: View {
 
 private struct StationPickerView: View {
     @Bindable var store: TrainStore
+    @Binding var openedStation: String?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -214,9 +215,8 @@ private struct StationPickerView: View {
             ScrollViewReader { proxy in
                 List(store.stations) { station in
                     Button {
-                        store.selectStation(station.code)
+                        openedStation = station.code
                         dismiss()
-                        Task { await store.refreshDepartures() }
                     } label: {
                         HStack {
                             Text(station.name)

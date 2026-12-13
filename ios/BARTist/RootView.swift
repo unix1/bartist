@@ -14,7 +14,7 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            TrainsView(isSelected: tab == .trains, openedStation: openedStation)
+            TrainsView(isSelected: tab == .trains, openedStation: $openedStation)
                 .tabItem {
                     Label("Trains", systemImage: "tram.fill")
                 }
