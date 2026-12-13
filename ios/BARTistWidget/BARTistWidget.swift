@@ -283,23 +283,22 @@ private struct WidgetTrainChip: View {
     var body: some View {
         let showColor = BartSettings.colorTrains && !train.color.isEmpty
         let line = Palette.bartLine(train.color)
-        HStack(spacing: 0) {
-            if showColor {
-                line.frame(width: 4)
-            }
-            VStack(alignment: .leading, spacing: 1) {
-                Text(train.destinationCode)
-                    .foregroundStyle(Palette.text(for: scheme))
-                Text(ArrivalText.compact(train.minutes))
-                    .foregroundStyle(Palette.muted(for: scheme))
-            }
-            .font(compact ? .caption2 : .subheadline)
-            .padding(.horizontal, compact ? 5 : 8)
-            .padding(.vertical, compact ? 2 : 6)
+        VStack(alignment: .leading, spacing: 1) {
+            Text(train.destinationCode)
+                .foregroundStyle(Palette.text(for: scheme))
+            Text(ArrivalText.compact(train.minutes))
+                .foregroundStyle(Palette.muted(for: scheme))
         }
+        .font(compact ? .caption2 : .subheadline)
+        .padding(.horizontal, compact ? 5 : 8)
+        .padding(.vertical, compact ? 2 : 6)
         .frame(maxHeight: .infinity)
         .background(Palette.card(for: scheme).overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(showColor ? line.opacity(0.75) : Palette.line(for: scheme), lineWidth: 1)
+        }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(train.destinationCode) \(ArrivalText.display(train.minutes))")
     }

@@ -5,7 +5,7 @@ private let autoRefreshInterval: Duration = .seconds(30)
 
 struct TrainsView: View {
     var isSelected = true
-    var openedStation: String?
+    @Binding var openedStation: String?
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("bartist.autoRefresh") private var autoRefresh = true
     @Environment(\.isWideLandscape) private var wideLandscape
@@ -17,7 +17,7 @@ struct TrainsView: View {
             trainsPane
                 .toolbar(.hidden, for: .navigationBar)
                 .sheet(isPresented: $store.pickerOpen) {
-                    StationPickerView(store: store)
+                    StationPickerView(store: store, openedStation: $openedStation)
                 }
                 .task(id: isSelected) {
                     guard isSelected else { return }
@@ -187,27 +187,27 @@ private struct TrainChip: View {
     var body: some View {
         let showColor = colorTrains && !train.color.isEmpty
         let line = Palette.bartLine(train.color)
-        HStack(spacing: 0) {
-            if showColor {
-                line.frame(width: 4)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(train.length)-car")
-                    .foregroundStyle(Palette.text)
-                Text(ArrivalText.display(train.minutes))
-                    .foregroundStyle(Palette.muted)
-            }
-            .font(.body)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
+        VStack(alignment: .leading, spacing: 2) {
+            Text("\(train.length)-car")
+                .foregroundStyle(Palette.text)
+            Text(ArrivalText.display(train.minutes))
+                .foregroundStyle(Palette.muted)
         }
+        .font(.body)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
         .background(Palette.row.overlay(showColor ? line.opacity(0.14) : Color.clear))
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(showColor ? line.opacity(0.75) : Palette.line, lineWidth: 1)
+        }
     }
 }
 
 private struct StationPickerView: View {
     @Bindable var store: TrainStore
+    @Binding var openedStation: String?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -215,9 +215,8 @@ private struct StationPickerView: View {
             ScrollViewReader { proxy in
                 List(store.stations) { station in
                     Button {
-                        store.selectStation(station.code)
+                        openedStation = station.code
                         dismiss()
-                        Task { await store.refreshDepartures() }
                     } label: {
                         HStack {
                             Text(station.name)
