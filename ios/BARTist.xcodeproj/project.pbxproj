@@ -447,7 +447,11 @@
 				INFOPLIST_FILE = BARTistWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BARTist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.bartist.widget;
 				PRODUCT_NAME = BARTistWidget;
 				SDKROOT = iphoneos;
@@ -592,7 +596,11 @@
 				INFOPLIST_FILE = BARTistWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BARTist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.bartist.widget;
 				PRODUCT_NAME = BARTistWidget;
 				SDKROOT = iphoneos;
