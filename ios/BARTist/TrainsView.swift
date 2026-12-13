@@ -200,7 +200,7 @@ private struct TrainChip: View {
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay {
             if showColor {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(line, lineWidth: 1.5)
+                RoundedRectangle(cornerRadius: 8).strokeBorder(line.opacity(0.6), lineWidth: 1)
             }
         }
     }
