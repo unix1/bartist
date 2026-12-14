@@ -1,6 +1,7 @@
 # Shared snapshot settings. Devices and iOS versions are set in Fastfile:
 # iPhone 17 on 26.5 (Dynamic Island medium, 1206×2622) and iPhone Duo on 27.1
-# (outer 1398×2034 when folded). Duo is a separate pass because 26.5 has no Duo.
+# (outer 1398×2034 folded, inner 2007×2853 / 2853×2007 open). Duo is a
+# separate pass because 26.5 has no Duo. deliver 2.241.1+ accepts both sizes.
 
 languages(["en-US"])
 

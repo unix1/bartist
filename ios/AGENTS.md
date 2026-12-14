@@ -51,7 +51,7 @@ make build
 make run
 make test          # unit tests only (`BARTistTests`)
 make simulators
-make screenshots   # Fastlane snapshot: iPhone 17 + iPhone Duo, light+dark Trains, Stations, Map, Settings
+make screenshots   # Fastlane snapshot: iPhone 17 + iPhone Duo (lit display: folded outer, or inner if already open)
 make maps          # rasterize ../design/maps SVGs into imageset PNGs
 ```
 
